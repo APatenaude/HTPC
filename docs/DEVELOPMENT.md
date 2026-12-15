@@ -40,7 +40,7 @@ A Claude Code session cannot be moved from one machine to another (local session
 ran; a cloud session has no Windows toolchain, no Incus client and no box), so the work continues
 in a new session from this repo. In that first session:
 
-1. Read `CLAUDE.md`, then this file's section 8 (where it stands) and section 7 (the rules).
+1. Read `AGENTS.md`, then this file's section 8 (where it stands) and section 7 (the rules).
 2. Run `powershell -ExecutionPolicy Bypass -File launcher\dev\New-DevMachine.ps1 -Path <the clone> -Install`.
    It installs Git, the .NET SDK, the GitHub CLI and the Incus client where missing (winget may
    show the owner a permission prompt), builds, runs `Test-All.ps1 -SkipSetupTests`, and ends with
@@ -86,7 +86,7 @@ that did the work; none of them belongs in the (public) repo:
 | The Incus client and its trust on the homelab | `incus.exe` (winget `LinuxContainers.Incus`); the client certificate in the user's Incus config | Install the client, then `launcher\dev\Connect-Incus.ps1` with a **new** trust token the owner makes on the server (`incus config trust add <name>`). Each machine gets its own; nothing is copied. |
 | The test VM's keys | `%USERPROFILE%\VMs\htpc-test-incus` (the SSH key, `known_hosts`, the answer ISO and its `credentials.txt`, screenshots) | Copy the folder to the same place by hand (a USB stick, not a chat or the repo). Or rebuild: `setup\test\New-IncusTestVM.ps1 -Force` makes a new key and VM, then take the snapshots again (`before-shell` after the install, see section 6). |
 | The ISOs | `%USERPROFILE%\VMs\iso` (Windows 11 IoT LTSC 2024, virtio-win) | Only to rebuild the VM: the server keeps them as the `htpc-iso-*` volumes. |
-| Claude Code's working notes | `%USERPROFILE%\.claude\projects\<this checkout's path>\memory` | Optional. What lasts is written here and in `CLAUDE.md`; the notes are keyed by the checkout's path, so copy the folder into the new machine's matching project folder if wanted. |
+| Claude Code's working notes | `%USERPROFILE%\.claude\projects\<this checkout's path>\memory` | Optional. What lasts is written here and in `AGENTS.md`; the notes are keyed by the checkout's path, so copy the folder into the new machine's matching project folder if wanted. |
 | Agent worktrees | `.claude\worktrees` (gitignored) | Disposable: everything in them was merged and pushed. |
 | The TV box | the owner's box runs the released launcher | Nothing to move: it updates from GitHub releases (Settings › Updates). |
 
