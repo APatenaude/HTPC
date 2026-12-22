@@ -184,6 +184,9 @@ out on Patch Tuesday), in one commit:
 
 ## 6. The test VM
 
+**The VM was deleted on 5 Nov 2026 at the owner's request, with its snapshots and the local key folder.**
+Rebuild it with `New-IncusTestVM.ps1` (below) before any check that needs it.
+
 Since 29 Sept 2026 the test VM lives on the owner's Incus server ("The test VM on an Incus server"
 below); the Hyper-V VM on the TV box was deleted, to keep its load off the box. The Hyper-V tools
 still work on any dev PC with Hyper-V. Use the VM for changes a real setup run must show (setup
@@ -354,9 +357,10 @@ exists for answer ISOs only; `setup\test` is in neither the setup exe nor setup.
   elevated with a split token (UAC on), start again at standard rights; with none (UAC off, the
   built-in Administrator) they run as usual in the user's folders, warned. **Test every change as a
   normal user AND elevated** (UAC on, and UAC off).
-- **The UAC boundary stays:** a window running as administrator, and Windows' permission prompt,
-  cannot take the launcher's controller input (Windows' UIPI, the secure desktop). That is by
-  design: never build a way around it. An app whose installer needs administrator rights and has
+- **The UAC boundary:** windows that run as administrator take the controller through the input
+  helper only (CODEMAP, "Controller"; the owner lifted the old "never" for windows on 1 Oct 2026).
+  Windows' permission prompt (the secure desktop) still cannot, by design: never build a way around
+  it. An app whose installer needs administrator rights and has
   no silent mode is not offered (RetroBat was dropped for this).
 - **Every push:** watch the Tests workflow to the end (`gh run watch`) and fix a failure before
   anything else. A flaky test is fixed at its cause and the fix proven, never by a longer wait.
@@ -373,7 +377,7 @@ exists for answer ISOs only; `setup\test` is in neither the setup exe nor setup.
 
 ### Working with the owner
 
-- Ask with a dialog (AskUserQuestion in Claude Code) and put any command inside the dialog text.
+- Ask with your tool's question dialog and put any command inside the dialog text.
   Batch physical asks (at the TV, on a phone) so the owner can leave meanwhile.
 - Plain words; small batches; a blocking bug goes first, alone.
 - Usage limits: slow down in proportion; never kill work abruptly. Near the limit, have each helper
@@ -391,7 +395,9 @@ exists for answer ISOs only; `setup\test` is in neither the setup exe nor setup.
   Needs a launcher with the phone remote running (1.0.14 on); use the box's IPv4 address if `tv.local`
   resolves to a global IPv6 one (403: only home-network addresses are served). Nothing secret may ever reach a log.
 
-## 8. Where it stands (30 September 2026)
+## 8. Where it stands (written 30 September 2026)
+
+Older than the code: 1.0.22 came out on 26 Nov 2026. `git log` has what changed since 1.0.11.
 
 Released: 1.0.2 to 1.0.10, all immutable, each with the four assets. The owner's box runs the
 released launcher and updates from Settings › Updates (from 1.0.5 on boxes update themselves;
